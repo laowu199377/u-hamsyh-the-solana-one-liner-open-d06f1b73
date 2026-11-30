@@ -23,9 +23,10 @@ if (length < 1 || length > 200 || LINE.trim().length === 0) {
   throw new Error(`entry is ${length} characters, outside the 1-200 gate`);
 }
 
-// A one-liner must be exactly one line: no newline characters and no
-// leading or trailing padding, which would only waste the word budget.
-if (LINE.includes("\n") || LINE !== LINE.trim()) {
+// A one-liner must be exactly one line: no newline or carriage-return
+// characters and no leading or trailing padding, which would only waste
+// the word budget.
+if (LINE.includes("\n") || LINE.includes("\r") || LINE !== LINE.trim()) {
   throw new Error("entry must be a single line with no surrounding whitespace");
 }
 
